@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Anjali Karagatla — Portfolio PDF</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #0A0A0A;
+      color: #F5F1E8;
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 18mm 18mm 16mm;
+      background: #0A0A0A;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 0.6pt solid rgba(184, 161, 132, 0.3);
+      padding-bottom: 4mm;
+    }
+
+    .brand {
+      font-size: 13pt;
+      letter-spacing: 0.08em;
+      color: #F5F1E8;
+    }
+
+    .page-label {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 7pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #B8A184;
+    }
+
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      border-top: 0.6pt solid rgba(184, 161, 132, 0.22);
+      padding-top: 3.5mm;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 6.5pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 241, 232, 0.55);
+    }
+
+    /* Cover */
+    .cover-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10mm;
+      padding: 12mm 0;
+    }
+
+    .cover-frame {
+      width: 118mm;
+      height: 158mm;
+      background: #181818;
+      border: 0.7pt solid rgba(184, 161, 132, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8mm;
+    }
+
+    .frame-inner {
+      width: 100%;
+      height: 100%;
+      border: 0.5pt solid rgba(184, 161, 132, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 2.5mm;
+    }
+
+    .frame-cat {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 7.5pt;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #B8A184;
+    }
+
+    .frame-ratio {
+      font-size: 11pt;
+      color: rgba(245, 241, 232, 0.65);
+      letter-spacing: 0.08em;
+    }
+
+    .frame-note {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 6pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 241, 232, 0.42);
+    }
+
+    .cover-title {
+      text-align: center;
+    }
+
+    .cover-title h1 {
+      font-size: 32pt;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #F5F1E8;
+      line-height: 1.1;
+    }
+
+    .cover-title p {
+      margin-top: 3mm;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 8pt;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #B8A184;
+    }
+
+    /* Profile & Details Page */
+    .profile-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14mm;
+      padding: 16mm 0;
+      align-content: center;
+    }
+
+    .section-title {
+      font-size: 20pt;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: #F5F1E8;
+      margin-bottom: 6mm;
+    }
+
+    .bio {
+      font-size: 12.5pt;
+      line-height: 1.75;
+      color: rgba(245, 241, 232, 0.78);
+    }
+
+    .details-list {
+      border-top: 0.6pt solid rgba(184, 161, 132, 0.24);
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3.5mm 0;
+      border-bottom: 0.6pt solid rgba(184, 161, 132, 0.16);
+      font-size: 11.5pt;
+    }
+
+    .detail-row .k {
+      color: #B8A184;
+      text-transform: lowercase;
+      letter-spacing: 0.04em;
+    }
+
+    .detail-row .v {
+      color: #F5F1E8;
+      text-align: right;
+    }
+
+    .profile-strip {
+      grid-column: 1 / -1;
+      margin-top: 6mm;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6mm;
+    }
+
+    .mini-slot {
+      height: 76mm;
+      background: #181818;
+      border: 0.6pt solid rgba(184, 161, 132, 0.35);
+      padding: 4mm;
+    }
+
+    /* Editorial Spreads */
+    .spread-grid {
+      flex: 1;
+      display: grid;
+      gap: 8mm;
+      padding: 12mm 0;
+      align-items: stretch;
+    }
+
+    .spread-2col {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .spread-asymmetric {
+      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .spread-asymmetric .slot-tall {
+      grid-row: 1 / 3;
+    }
+
+    .photo-slot {
+      background: #181818;
+      border: 0.6pt solid rgba(184, 161, 132, 0.35);
+      padding: 5mm;
+      display: flex;
+    }
+
+    /* Credits & Contact */
+    .credits-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18mm;
+      padding: 12mm 0;
+    }
+
+    .credits-list {
+      border-top: 0.6pt solid rgba(184, 161, 132, 0.25);
+    }
+
+    .credit-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1.2fr;
+      padding: 4.5mm 0;
+      border-bottom: 0.6pt solid rgba(184, 161, 132, 0.16);
+      align-items: baseline;
+    }
+
+    .credit-role {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 7pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #B8A184;
+    }
+
+    .credit-name {
+      font-size: 12pt;
+      color: #F5F1E8;
+    }
+
+    .credit-project {
+      font-size: 11pt;
+      font-style: italic;
+      color: rgba(245, 241, 232, 0.68);
+      text-align: right;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10mm;
+      border-top: 0.6pt solid rgba(184, 161, 132, 0.25);
+      padding-top: 8mm;
+    }
+
+    .contact-label {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 7pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #B8A184;
+      margin-bottom: 2mm;
+    }
+
+    .contact-val {
+      font-size: 13pt;
+      color: #F5F1E8;
+    }
+  </style>
+</head>
+<body>
+  <!-- Page 1: Cover -->
+  <section class="page">
+    <div class="page-header">
+      <span class="brand">Anjali Karagatla</span>
+      <span class="page-label">Modeling Portfolio</span>
+    </div>
+
+    <div class="cover-body">
+      <div class="cover-frame">
+        <div class="frame-inner">
+          <span class="frame-cat">Cover Portrait</span>
+          <span class="frame-ratio">3 : 4</span>
+          <span class="frame-note">Replace with hero photograph</span>
+        </div>
+      </div>
+
+      <div class="cover-title">
+        <h1>Anjali Karagatla</h1>
+        <p>[Location] &nbsp;|&nbsp; [Height] &nbsp;|&nbsp; [Dress Size]</p>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>[email@example.com]</span>
+      <span>01</span>
+    </div>
+  </section>
+
+  <!-- Page 2: About & Details -->
+  <section class="page">
+    <div class="page-header">
+      <span class="brand">Anjali Karagatla</span>
+      <span class="page-label">Profile &amp; Details</span>
+    </div>
+
+    <div class="profile-body">
+      <div>
+        <h2 class="section-title">About</h2>
+        <p class="bio">[Add a concise biography here — location, representation status, modeling focus, and availability for editorial, commercial, beauty, lifestyle, or fitness bookings.]</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Details</h2>
+        <div class="details-list">
+          <div class="detail-row"><span class="k">location</span><span class="v">[City, State / Country]</span></div>
+          <div class="detail-row"><span class="k">height</span><span class="v">[Height]</span></div>
+          <div class="detail-row"><span class="k">bust</span><span class="v">[Bust]</span></div>
+          <div class="detail-row"><span class="k">waist</span><span class="v">[Waist]</span></div>
+          <div class="detail-row"><span class="k">hips</span><span class="v">[Hips]</span></div>
+          <div class="detail-row"><span class="k">eyes</span><span class="v">[Eye Color]</span></div>
+          <div class="detail-row"><span class="k">hair</span><span class="v">[Hair Color / Texture]</span></div>
+          <div class="detail-row"><span class="k">shoe</span><span class="v">[Shoe Size]</span></div>
+        </div>
+      </div>
+
+      <div class="profile-strip">
+        <div class="mini-slot"><div class="frame-inner"><span class="frame-cat">Headshot</span><span class="frame-ratio">3 : 4</span><span class="frame-note">Placeholder</span></div></div>
+        <div class="mini-slot"><div class="frame-inner"><span class="frame-cat">Three-Quarter</span><span class="frame-ratio">3 : 4</span><span class="frame-note">Placeholder</span></div></div>
+        <div class="mini-slot"><div class="frame-inner"><span class="frame-cat">Full Length</span><span class="frame-ratio">3 : 4</span><span class="frame-note">Placeholder</span></div></div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Digital Comp Card</span>
+      <span>02</span>
+    </div>
+  </section>
+
+  <!-- Page 3: Fashion -->
+  <section class="page">
+    <div class="page-header">
+      <span class="brand">Anjali Karagatla</span>
+      <span class="page-label">Fashion</span>
+    </div>
+
+    <div class="spread-grid spread-asymmetric">
+      <div class="photo-slot slot-tall"><div class="frame-inner"><span class="frame-cat">Fashion 01</span><span class="frame-ratio">2 : 3</span><span class="frame-note">assets/images/fashion-01.svg</span></div></div>
+      <div class="photo-slot"><div class="frame-inner"><span class="frame-cat">Fashion 02</span><span class="frame-ratio">3 : 4</span><span class="frame-note">assets/images/fashion-02.svg</span></div></div>
+      <div class="photo-slot"><div class="frame-inner"><span class="frame-cat">Fashion 03</span><span class="frame-ratio">4 : 3</span><span class="frame-note">assets/images/fashion-03.svg</span></div></div>
+    </div>
+
+    <div class="page-footer">
+      <span>Editorial &amp; Runway</span>
+      <span>03</span>
+    </div>
+  </section>
+
+  <!-- Page 4: Beauty -->
+  <section class="page">
+    <div class="page-header">
+      <span class="brand">Anjali Karagatla</span>
+      <span class="page-label">Beauty</span>
+    </div>
+
+    <div class="spread-grid spread-asymmetric">
+      <div class="photo-slot slot-tall"><div class="frame-inner"><span class="frame-cat">Beauty 03</span><span class="frame-ratio">2 : 3</span><span class="frame-note">assets/images/beauty-03.svg</span></div></div>
+      <div class="photo-slot"><div class="frame-inner"><span class="frame-cat">Beauty 01</span><span class="frame-ratio">3 : 4</span><span class="frame-note">assets/images/beauty-01.svg</span></div></div>
+      <div class="photo-slot"><div class="frame-inner"><span class="frame-cat">Beauty 02</span><span class="frame-ratio">1 : 1</span><span class="frame-note">assets/images/beauty-02.svg</span></div></div>
+    </div>
+
+    <div class="page-footer">
+      <span>Close-Up &amp; Skincare</span>
+      <span>04</span>
+    </div>
+  </section>
+
+  <!-- Page 5: Lifestyle & Fitness -->
+  <section class="page">
+    <div class="page-header">
+      <span class="brand">Anjali Karagatla</span>
+      <span class="page-label">Lifestyle &amp; Fitness</span>
+    </div>
+
+    <div class="spread-grid spread-2col">
+      <div class="photo-slot"><div class="frame-inner"><span class="frame-cat">Lifestyle 01</span><span class="frame-ratio">4 : 5</span><span class="frame-note">assets/images/lifestyle-01.svg</span></div></div>
+      <div class="photo-slot"><div class="frame-inner"><span class="frame-cat">Lifestyle 02</span><span class="frame-ratio">1 : 1</span><span class="frame-note">assets/images/lifestyle-02.svg</span></div></div>
+      <div class="photo-slot"><div class="frame-inner"><span class="frame-cat">Fitness 01</span><span class="frame-ratio">4 : 3</span><span class="frame-note">assets/images/fitness-01.svg</span></div></div>
+      <div class="photo-slot"><div class="frame-inner"><span class="frame-cat">Fitness 02</span><span class="frame-ratio">2 : 3</span><span class="frame-note">assets/images/fitness-02.svg</span></div></div>
+    </div>
+
+    <div class="page-footer">
+      <span>Commercial &amp; Athletic</span>
+      <span>05</span>
+    </div>
+  </section>
+
+  <!-- Page 6: Credits & Contact -->
+  <section class="page">
+    <div class="page-header">
+      <span class="brand">Anjali Karagatla</span>
+      <span class="page-label">Credits &amp; Contact</span>
+    </div>
+
+    <div class="credits-body">
+      <div>
+        <h2 class="section-title">Credits</h2>
+        <div class="credits-list">
+          <div class="credit-row"><span class="credit-role">Photography</span><span class="credit-name">[Photographer Name]</span><span class="credit-project">[Project / Series]</span></div>
+          <div class="credit-row"><span class="credit-role">Styling</span><span class="credit-name">[Stylist Name]</span><span class="credit-project">[Project / Series]</span></div>
+          <div class="credit-row"><span class="credit-role">Hair &amp; Makeup</span><span class="credit-name">[HMUA Name]</span><span class="credit-project">[Project / Series]</span></div>
+          <div class="credit-row"><span class="credit-role">Publication / Brand</span><span class="credit-name">[Publication or Brand]</span><span class="credit-project">[Project / Series]</span></div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-grid">
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val">[email@example.com]</div>
+          </div>
+          <div>
+            <div class="contact-label">Instagram</div>
+            <div class="contact-val">[@instagram_handle]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>&copy; 2026 Anjali Karagatla</span>
+      <span>06</span>
+    </div>
+  </section>
+</body>
+</html>
