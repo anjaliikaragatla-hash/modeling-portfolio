@@ -3,30 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Modeling portfolio for Anjali Karagatla — Fashion, Beauty, Lifestyle, and Fitness.">
+  <meta name="description" content="Modeling portfolio for Anjali Karagatla — based in Hyderabad and Vijayawada. Fitness & lifestyle creator open to modeling opportunities.">
   <title>Anjali Karagatla — Modeling Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header" id="top">
+    <p class="eyebrow" id="siteEyebrow">Editorial &amp; Fitness Portfolio</p>
     <h1 class="site-title">
       <a href="#top" id="siteName">Anjali Karagatla</a>
     </h1>
+    <p class="header-meta" id="summaryLine"></p>
+    <span class="hairline-rule" aria-hidden="true"></span>
     <nav class="site-nav" id="siteNav" aria-label="Primary"></nav>
   </header>
 
   <main>
-    <!-- Gallery -->
+    <!-- Lookbook / Outfit Masonry Gallery -->
     <section class="section gallery-section" id="gallery" aria-labelledby="galleryHeading">
       <div class="section-intro">
-        <h2 class="section-heading" id="galleryHeading">Gallery</h2>
-        <p class="summary-line" id="summaryLine"></p>
+        <span class="section-index">01</span>
+        <h2 class="section-heading" id="galleryHeading">Selected Looks</h2>
+        <p class="section-note">Select any outfit cover to scroll through the complete series.</p>
       </div>
-
-      <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter gallery by category"></div>
 
       <div class="masonry-grid" id="masonryGrid" aria-live="polite"></div>
     </section>
@@ -35,30 +37,24 @@
     <section class="section about-section" id="about" aria-labelledby="aboutHeading">
       <div class="about-layout">
         <div class="about-bio-block">
+          <span class="section-index" id="aboutIndex">02</span>
           <h2 class="section-heading section-heading--left" id="aboutHeading">About</h2>
+          <p class="bio-statement" id="bioStatement"></p>
           <p class="bio-text" id="bioText"></p>
           <a class="text-link pdf-inline-link" id="aboutPdfLink" download>Download Portfolio PDF</a>
         </div>
 
         <div class="details-block">
-          <h2 class="section-heading section-heading--left" id="detailsHeading">Details</h2>
+          <h2 class="details-heading" id="detailsHeading">Details</h2>
           <dl class="details-list" id="detailsList"></dl>
         </div>
       </div>
     </section>
 
-    <!-- Credits -->
-    <section class="section credits-section" id="credits" aria-labelledby="creditsHeading">
-      <div class="section-intro">
-        <h2 class="section-heading" id="creditsHeading">Credits</h2>
-        <p class="section-note" id="creditsNote"></p>
-      </div>
-      <div class="credits-table" id="creditsList"></div>
-    </section>
-
     <!-- Contact -->
     <section class="section contact-section" id="contact" aria-labelledby="contactHeading">
       <div class="section-intro">
+        <span class="section-index" id="contactIndex">03</span>
         <h2 class="section-heading" id="contactHeading">Contact</h2>
         <p class="section-note" id="contactNote"></p>
       </div>
@@ -68,23 +64,34 @@
   </main>
 
   <footer class="site-footer">
+    <p class="footer-monogram">A &middot; K</p>
     <p id="footerText"></p>
   </footer>
 
-  <!-- Full-screen Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
-    <div class="lightbox-topbar">
-      <span class="lightbox-counter" id="lightboxCounter"></span>
-      <button class="lightbox-btn lightbox-close" id="lightboxClose" type="button" aria-label="Close lightbox">&times;</button>
-    </div>
+  <!-- Full-screen Scrollable Outfit Viewer -->
+  <div class="outfit-modal" id="outfitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <header class="modal-topbar">
+      <div class="modal-heading-group">
+        <span class="modal-eyebrow" id="modalCount"></span>
+        <h3 class="modal-title" id="modalTitle"></h3>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-nav-btn" id="modalPrevOutfit" type="button" aria-label="Previous outfit">&larr; Prev Look</button>
+        <button class="modal-nav-btn" id="modalNextOutfit" type="button" aria-label="Next outfit">Next Look &rarr;</button>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close outfit gallery">&times;</button>
+      </div>
+    </header>
 
-    <div class="lightbox-stage" id="lightboxStage">
-      <button class="lightbox-btn lightbox-arrow lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous image">&#8249;</button>
-      <figure class="lightbox-figure">
-        <img class="lightbox-image" id="lightboxImage" src="" alt="">
-        <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
-      </figure>
-      <button class="lightbox-btn lightbox-arrow lightbox-next" id="lightboxNext" type="button" aria-label="Next image">&#8250;</button>
+    <div class="modal-scroll" id="modalScroll" tabindex="-1">
+      <div class="modal-subtitle-wrap">
+        <p class="modal-subtitle" id="modalSubtitle"></p>
+        <p class="modal-scroll-hint">Scroll to view all photographs &darr;</p>
+      </div>
+      <div class="modal-gallery" id="modalGallery"></div>
+      <div class="modal-footer-nav">
+        <button class="modal-bottom-btn" id="modalBackToTop" type="button">Back to top &uarr;</button>
+        <button class="modal-bottom-btn modal-bottom-btn--accent" id="modalNextOutfitBottom" type="button">Next Outfit &rarr;</button>
+      </div>
     </div>
   </div>
 

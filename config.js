@@ -1,53 +1,52 @@
 // Single configuration file for Anjali Karagatla's modeling portfolio.
-// Replace bracketed values and image paths with your real details and photos.
+// Replace image paths in each outfit's `photos` array with your real JPG/WebP/PNG files.
+// Add or remove outfits (or photos within an outfit) freely — the gallery adapts automatically.
 
 window.SITE_CONFIG = {
   name: "Anjali Karagatla",
+  eyebrow: "Editorial & Fitness Portfolio",
   tagline: "Modeling Portfolio",
 
-  // Summary line displayed beneath the Gallery heading (inspired by editorial comp cards).
-  // Set any item to "" to omit it automatically.
   summary: [
-    "[Location]",
-    "[Height]",
-    "[Dress Size]"
+    "Hyderabad / Vijayawada",
+    "152.4 cm"
   ],
 
   navigation: [
-    { label: "Gallery", href: "#gallery" },
+    { label: "Portfolio", href: "#gallery" },
     { label: "About", href: "#about" },
-    { label: "Contact", href: "#contact" },
-    { label: "Credits", href: "#credits" }
+    { label: "Contact", href: "#contact" }
   ],
 
-  categories: ["All", "Fashion", "Beauty", "Lifestyle", "Fitness"],
-
   about: {
+    index: "02",
     heading: "About",
-    bio: "[Add a concise biography here — location, representation status, modeling focus, and availability for editorial, commercial, beauty, lifestyle, or fitness bookings.]"
+    statement: "Fresher with no prior modeling experience, based in Hyderabad and Vijayawada, seeking meaningful modeling opportunities.",
+    bio: "I am a fitness and lifestyle creator open to fitness modeling, editorial concepts, and commercial collaborations."
   },
 
   details: {
     heading: "Details",
     items: [
-      { label: "Location", value: "[City, State / Country]" },
-      { label: "Height", value: "[Height]" },
-      { label: "Bust", value: "[Bust]" },
-      { label: "Waist", value: "[Waist]" },
-      { label: "Hips", value: "[Hips]" },
-      { label: "Eyes", value: "[Eye Color]" },
-      { label: "Hair", value: "[Hair Color / Texture]" },
-      { label: "Shoe", value: "[Shoe Size]" }
+      { label: "Location", value: "Hyderabad / Vijayawada" },
+      { label: "Height", value: "152.4 cm" },
+      { label: "Measurements", value: "32 – 25 – 36" },
+      { label: "Bust", value: "32" },
+      { label: "Waist", value: "25" },
+      { label: "Hips", value: "36" },
+      { label: "Eyes", value: "Black" },
+      { label: "Hair", value: "Black — waist length, thick, straight" }
     ]
   },
 
   contact: {
+    index: "03",
     heading: "Contact",
-    note: "Available for direct bookings, collaborations, and agency inquiries.",
-    email: "[email@example.com]",
+    note: "Available for direct bookings, fitness modeling, and collaborations.",
+    email: "anjalikaragatla12@gmail.com",
     instagram: {
-      label: "[@instagram_handle]",
-      url: "https://instagram.com/"
+      label: "@anjaliii_karagatla",
+      url: "https://www.instagram.com/anjaliii_karagatla/"
     },
     pdf: {
       label: "Download Portfolio PDF",
@@ -56,120 +55,103 @@ window.SITE_CONFIG = {
     }
   },
 
-  credits: {
-    heading: "Credits",
-    note: "Replace the placeholders below with verified collaborations, publications, and creative teams.",
-    items: [
-      { role: "Photography", name: "[Photographer Name]", project: "[Project / Series]" },
-      { role: "Styling", name: "[Stylist Name]", project: "[Project / Series]" },
-      { role: "Hair & Makeup", name: "[HMUA Name]", project: "[Project / Series]" },
-      { role: "Publication / Brand", name: "[Publication or Brand]", project: "[Project / Series]" }
-    ]
-  },
-
-  // Replace each placeholder SVG in assets/images/ with your own optimized JPG/WebP/PNG.
-  // Recommended: keep width ~1200-1800px for crisp lightbox display and fast loading.
-  // aspect values control placeholder ratio before image loads: "portrait" (3:4), "tall" (2:3), "editorial" (4:5), "square" (1:1), "landscape" (4:3).
-  gallery: [
+  // Each item below represents ONE outfit (look).
+  // The first image (`photos[0]`) is the cover shown in the masonry grid with a subtle stack hint.
+  // Clicking the cover opens a scrollable full-screen viewer with every photo in that outfit.
+  outfits: [
     {
-      id: "fashion-01",
-      src: "assets/images/fashion-01.svg",
-      alt: "Fashion placeholder 01",
-      category: "Fashion",
+      id: "look-01",
+      title: "Look 01",
+      subtitle: "[Outfit Title]",
       aspect: "tall",
-      caption: "Fashion 01 — [Replace with photo]"
+      photos: [
+        { src: "assets/images/look-01-01.svg", alt: "Look 01 photo 1", caption: "Cover Frame" },
+        { src: "assets/images/look-01-02.svg", alt: "Look 01 photo 2", caption: "Frame 02" },
+        { src: "assets/images/look-01-03.svg", alt: "Look 01 photo 3", caption: "Frame 03" },
+        { src: "assets/images/look-01-04.svg", alt: "Look 01 photo 4", caption: "Frame 04" }
+      ]
     },
     {
-      id: "beauty-01",
-      src: "assets/images/beauty-01.svg",
-      alt: "Beauty placeholder 01",
-      category: "Beauty",
+      id: "look-02",
+      title: "Look 02",
+      subtitle: "[Outfit Title]",
       aspect: "portrait",
-      caption: "Beauty 01 — [Replace with photo]"
+      photos: [
+        { src: "assets/images/look-02-01.svg", alt: "Look 02 photo 1", caption: "Cover Frame" },
+        { src: "assets/images/look-02-02.svg", alt: "Look 02 photo 2", caption: "Frame 02" },
+        { src: "assets/images/look-02-03.svg", alt: "Look 02 photo 3", caption: "Frame 03" }
+      ]
     },
     {
-      id: "lifestyle-01",
-      src: "assets/images/lifestyle-01.svg",
-      alt: "Lifestyle placeholder 01",
-      category: "Lifestyle",
+      id: "look-03",
+      title: "Look 03",
+      subtitle: "[Outfit Title]",
       aspect: "editorial",
-      caption: "Lifestyle 01 — [Replace with photo]"
+      photos: [
+        { src: "assets/images/look-03-01.svg", alt: "Look 03 photo 1", caption: "Cover Frame" },
+        { src: "assets/images/look-03-02.svg", alt: "Look 03 photo 2", caption: "Frame 02" },
+        { src: "assets/images/look-03-03.svg", alt: "Look 03 photo 3", caption: "Frame 03" }
+      ]
     },
     {
-      id: "fitness-01",
-      src: "assets/images/fitness-01.svg",
-      alt: "Fitness placeholder 01",
-      category: "Fitness",
+      id: "look-04",
+      title: "Look 04",
+      subtitle: "[Outfit Title]",
       aspect: "landscape",
-      caption: "Fitness 01 — [Replace with photo]"
+      photos: [
+        { src: "assets/images/look-04-01.svg", alt: "Look 04 photo 1", caption: "Cover Frame" },
+        { src: "assets/images/look-04-02.svg", alt: "Look 04 photo 2", caption: "Frame 02" },
+        { src: "assets/images/look-04-03.svg", alt: "Look 04 photo 3", caption: "Frame 03" }
+      ]
     },
     {
-      id: "beauty-02",
-      src: "assets/images/beauty-02.svg",
-      alt: "Beauty placeholder 02",
-      category: "Beauty",
+      id: "look-05",
+      title: "Look 05",
+      subtitle: "[Outfit Title]",
       aspect: "square",
-      caption: "Beauty 02 — [Replace with photo]"
+      photos: [
+        { src: "assets/images/look-05-01.svg", alt: "Look 05 photo 1", caption: "Cover Frame" },
+        { src: "assets/images/look-05-02.svg", alt: "Look 05 photo 2", caption: "Frame 02" },
+        { src: "assets/images/look-05-03.svg", alt: "Look 05 photo 3", caption: "Frame 03" }
+      ]
     },
     {
-      id: "fashion-02",
-      src: "assets/images/fashion-02.svg",
-      alt: "Fashion placeholder 02",
-      category: "Fashion",
-      aspect: "portrait",
-      caption: "Fashion 02 — [Replace with photo]"
-    },
-    {
-      id: "fitness-02",
-      src: "assets/images/fitness-02.svg",
-      alt: "Fitness placeholder 02",
-      category: "Fitness",
+      id: "look-06",
+      title: "Look 06",
+      subtitle: "[Outfit Title]",
       aspect: "tall",
-      caption: "Fitness 02 — [Replace with photo]"
+      photos: [
+        { src: "assets/images/look-06-01.svg", alt: "Look 06 photo 1", caption: "Cover Frame" },
+        { src: "assets/images/look-06-02.svg", alt: "Look 06 photo 2", caption: "Frame 02" },
+        { src: "assets/images/look-06-03.svg", alt: "Look 06 photo 3", caption: "Frame 03" },
+        { src: "assets/images/look-06-04.svg", alt: "Look 06 photo 4", caption: "Frame 04" }
+      ]
     },
     {
-      id: "lifestyle-02",
-      src: "assets/images/lifestyle-02.svg",
-      alt: "Lifestyle placeholder 02",
-      category: "Lifestyle",
-      aspect: "square",
-      caption: "Lifestyle 02 — [Replace with photo]"
-    },
-    {
-      id: "fashion-03",
-      src: "assets/images/fashion-03.svg",
-      alt: "Fashion placeholder 03",
-      category: "Fashion",
-      aspect: "landscape",
-      caption: "Fashion 03 — [Replace with photo]"
-    },
-    {
-      id: "lifestyle-03",
-      src: "assets/images/lifestyle-03.svg",
-      alt: "Lifestyle placeholder 03",
-      category: "Lifestyle",
+      id: "look-07",
+      title: "Look 07",
+      subtitle: "[Outfit Title]",
       aspect: "portrait",
-      caption: "Lifestyle 03 — [Replace with photo]"
+      photos: [
+        { src: "assets/images/look-07-01.svg", alt: "Look 07 photo 1", caption: "Cover Frame" },
+        { src: "assets/images/look-07-02.svg", alt: "Look 07 photo 2", caption: "Frame 02" },
+        { src: "assets/images/look-07-03.svg", alt: "Look 07 photo 3", caption: "Frame 03" }
+      ]
     },
     {
-      id: "beauty-03",
-      src: "assets/images/beauty-03.svg",
-      alt: "Beauty placeholder 03",
-      category: "Beauty",
-      aspect: "tall",
-      caption: "Beauty 03 — [Replace with photo]"
-    },
-    {
-      id: "fitness-03",
-      src: "assets/images/fitness-03.svg",
-      alt: "Fitness placeholder 03",
-      category: "Fitness",
+      id: "look-08",
+      title: "Look 08",
+      subtitle: "[Outfit Title]",
       aspect: "editorial",
-      caption: "Fitness 03 — [Replace with photo]"
+      photos: [
+        { src: "assets/images/look-08-01.svg", alt: "Look 08 photo 1", caption: "Cover Frame" },
+        { src: "assets/images/look-08-02.svg", alt: "Look 08 photo 2", caption: "Frame 02" },
+        { src: "assets/images/look-08-03.svg", alt: "Look 08 photo 3", caption: "Frame 03" }
+      ]
     }
   ],
 
   footer: {
-    text: "© 2026 Anjali Karagatla. All rights reserved."
+    text: "© 2027 Anjali Karagatla. All rights reserved."
   }
 };

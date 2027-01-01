@@ -5,13 +5,9 @@
   if (!config) return;
 
   const state = {
-    category: "All",
-    filtered: config.gallery.slice(),
-    activeIndex: -1,
     columnCount: getColumnCount(),
-    lastFocused: null,
-    touchStartX: 0,
-    touchStartY: 0
+    activeOutfitIndex: -1,
+    lastFocused: null
   };
 
   function getColumnCount() {
@@ -29,39 +25,59 @@
     return node;
   }
 
-  function isPlaceholderEmail(email) {
-    return !email || email.includes("[");
+  function pad(n) {
+    return String(n).padStart(2, "0");
   }
 
-  function isPlaceholderHandle(value) {
-    return !value || value.includes("[");
+  function aspectWeight(aspect) {
+    switch (aspect) {
+      case "tall":
+        return 1.5;
+      case "portrait":
+        return 1.33;
+      case "editorial":
+        return 1.25;
+      case "square":
+        return 1.0;
+      case "landscape":
+        return 0.75;
+      default:
+        return 1.33;
+    }
   }
 
   function renderChrome() {
     document.title = `${config.name} — ${config.tagline || "Portfolio"}`;
+
+    const eyebrow = document.getElementById("siteEyebrow");
+    if (eyebrow && config.eyebrow) eyebrow.textContent = config.eyebrow;
+
     const siteName = document.getElementById("siteName");
     if (siteName) siteName.textContent = config.name;
+
+    const summaryLine = document.getElementById("summaryLine");
+    if (summaryLine) {
+      summaryLine.textContent = (config.summary || []).filter(Boolean).join("  ·  ");
+    }
 
     const nav = document.getElementById("siteNav");
     if (nav) {
       nav.innerHTML = "";
-      config.navigation.forEach((item) => {
-        const link = el("a", "", item.label);
+      config.navigation.forEach((item, idx) => {
+        const link = el("a", idx === 0 ? "is-active" : "", item.label);
         link.href = item.href;
         nav.appendChild(link);
       });
     }
 
-    const summaryLine = document.getElementById("summaryLine");
-    if (summaryLine) {
-      const parts = (config.summary || []).filter(Boolean);
-      summaryLine.textContent = parts.join("  |  ");
-    }
-
+    const aboutIndex = document.getElementById("aboutIndex");
     const aboutHeading = document.getElementById("aboutHeading");
+    const bioStatement = document.getElementById("bioStatement");
     const bioText = document.getElementById("bioText");
+    if (aboutIndex && config.about.index) aboutIndex.textContent = config.about.index;
     if (aboutHeading) aboutHeading.textContent = config.about.heading;
-    if (bioText) bioText.textContent = config.about.bio;
+    if (bioStatement) bioStatement.textContent = config.about.statement || "";
+    if (bioText) bioText.textContent = config.about.bio || "";
 
     const aboutPdfLink = document.getElementById("aboutPdfLink");
     if (aboutPdfLink && config.contact.pdf) {
@@ -83,25 +99,11 @@
       });
     }
 
-    const creditsHeading = document.getElementById("creditsHeading");
-    const creditsNote = document.getElementById("creditsNote");
-    const creditsList = document.getElementById("creditsList");
-    if (creditsHeading) creditsHeading.textContent = config.credits.heading;
-    if (creditsNote) creditsNote.textContent = config.credits.note;
-    if (creditsList) {
-      creditsList.innerHTML = "";
-      config.credits.items.forEach((item) => {
-        const row = el("div", "credit-row");
-        row.appendChild(el("span", "credit-role", item.role));
-        row.appendChild(el("span", "credit-name", item.name));
-        row.appendChild(el("span", "credit-project", item.project || ""));
-        creditsList.appendChild(row);
-      });
-    }
-
+    const contactIndex = document.getElementById("contactIndex");
     const contactHeading = document.getElementById("contactHeading");
     const contactNote = document.getElementById("contactNote");
     const contactLinks = document.getElementById("contactLinks");
+    if (contactIndex && config.contact.index) contactIndex.textContent = config.contact.index;
     if (contactHeading) contactHeading.textContent = config.contact.heading;
     if (contactNote) contactNote.textContent = config.contact.note;
     if (contactLinks) {
@@ -109,26 +111,18 @@
 
       const emailWrap = el("div", "contact-item");
       emailWrap.appendChild(el("span", "contact-label", "Email"));
-      if (isPlaceholderEmail(config.contact.email)) {
-        emailWrap.appendChild(el("span", "contact-value", config.contact.email));
-      } else {
-        const emailLink = el("a", "contact-value", config.contact.email);
-        emailLink.href = `mailto:${config.contact.email}`;
-        emailWrap.appendChild(emailLink);
-      }
+      const emailLink = el("a", "contact-value", config.contact.email);
+      emailLink.href = `mailto:${config.contact.email}`;
+      emailWrap.appendChild(emailLink);
       contactLinks.appendChild(emailWrap);
 
       const igWrap = el("div", "contact-item");
       igWrap.appendChild(el("span", "contact-label", "Instagram"));
-      if (isPlaceholderHandle(config.contact.instagram.label)) {
-        igWrap.appendChild(el("span", "contact-value", config.contact.instagram.label));
-      } else {
-        const igLink = el("a", "contact-value", config.contact.instagram.label);
-        igLink.href = config.contact.instagram.url;
-        igLink.target = "_blank";
-        igLink.rel = "noopener noreferrer";
-        igWrap.appendChild(igLink);
-      }
+      const igLink = el("a", "contact-value", config.contact.instagram.label);
+      igLink.href = config.contact.instagram.url;
+      igLink.target = "_blank";
+      igLink.rel = "noopener noreferrer";
+      igWrap.appendChild(igLink);
       contactLinks.appendChild(igWrap);
 
       if (config.contact.pdf) {
@@ -141,51 +135,6 @@
 
     const footerText = document.getElementById("footerText");
     if (footerText) footerText.textContent = config.footer.text;
-  }
-
-  function renderFilters() {
-    const filterBar = document.getElementById("filterBar");
-    if (!filterBar) return;
-    filterBar.innerHTML = "";
-
-    config.categories.forEach((category) => {
-      const btn = el("button", "filter-btn", category);
-      btn.type = "button";
-      btn.setAttribute("role", "tab");
-      const active = state.category === category;
-      btn.setAttribute("aria-selected", active ? "true" : "false");
-      if (active) btn.classList.add("is-active");
-
-      btn.addEventListener("click", () => {
-        if (state.category === category) return;
-        state.category = category;
-        state.filtered =
-          category === "All"
-            ? config.gallery.slice()
-            : config.gallery.filter((item) => item.category === category);
-        renderFilters();
-        renderMasonry();
-      });
-
-      filterBar.appendChild(btn);
-    });
-  }
-
-  function aspectWeight(aspect) {
-    switch (aspect) {
-      case "tall":
-        return 1.5;
-      case "portrait":
-        return 1.33;
-      case "editorial":
-        return 1.25;
-      case "square":
-        return 1.0;
-      case "landscape":
-        return 0.75;
-      default:
-        return 1.33;
-    }
   }
 
   function renderMasonry() {
@@ -204,28 +153,56 @@
       grid.appendChild(col);
     }
 
-    state.filtered.forEach((item, index) => {
-      const card = el("button", "gallery-card");
+    config.outfits.forEach((outfit, index) => {
+      const photos = outfit.photos || [];
+      if (!photos.length) return;
+      const cover = photos[0];
+      const count = photos.length;
+
+      const card = el("button", "outfit-card");
       card.type = "button";
-      card.dataset.aspect = item.aspect || "portrait";
-      card.setAttribute("aria-label", `View ${item.caption || item.alt || item.category}`);
+      card.dataset.aspect = outfit.aspect || "portrait";
+      card.setAttribute(
+        "aria-label",
+        `Open ${outfit.title} (${count} ${count === 1 ? "photo" : "photos"})`
+      );
+
+      const stack = el("div", "outfit-frame-stack");
+      const frame = el("div", "outfit-cover");
 
       const img = document.createElement("img");
-      img.src = item.src;
-      img.alt = item.alt || item.caption || item.category;
+      img.src = cover.src;
+      img.alt = cover.alt || outfit.title;
       img.loading = index < 4 ? "eager" : "lazy";
       img.decoding = "async";
 
       img.addEventListener("error", () => {
-        card.classList.add("gallery-card--missing");
+        frame.classList.add("outfit-cover--missing");
         img.remove();
-        card.textContent = `${item.category} — Replace ${item.src}`;
+        frame.textContent = `${outfit.title} — Replace ${cover.src}`;
       });
 
-      card.appendChild(img);
-      card.addEventListener("click", () => openLightbox(index));
+      frame.appendChild(img);
 
-      // Place top row left-to-right first, then balance into shortest column.
+      if (count > 1) {
+        const badge = el("span", "outfit-badge");
+        badge.appendChild(el("span", "outfit-badge-icon"));
+        badge.appendChild(el("span", "", `${count} photos`));
+        frame.appendChild(badge);
+      }
+
+      stack.appendChild(frame);
+      card.appendChild(stack);
+
+      const meta = el("div", "outfit-meta");
+      meta.appendChild(el("span", "outfit-title", outfit.title));
+      const hintText = count > 1 ? `+${count - 1} more — view` : "View look";
+      meta.appendChild(el("span", "outfit-hint", hintText));
+      card.appendChild(meta);
+
+      card.addEventListener("click", () => openOutfit(index));
+
+      // Place first row left-to-right, then balance remaining looks into shortest column.
       let targetCol = index < cols ? index : 0;
       if (index >= cols) {
         let minHeight = colHeights[0];
@@ -238,106 +215,95 @@
       }
 
       colNodes[targetCol].appendChild(card);
-      colHeights[targetCol] += aspectWeight(item.aspect) + 0.12;
+      colHeights[targetCol] += aspectWeight(outfit.aspect) + 0.25;
     });
   }
 
-  // Lightbox
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImage = document.getElementById("lightboxImage");
-  const lightboxCaption = document.getElementById("lightboxCaption");
-  const lightboxCounter = document.getElementById("lightboxCounter");
-  const lightboxClose = document.getElementById("lightboxClose");
-  const lightboxPrev = document.getElementById("lightboxPrev");
-  const lightboxNext = document.getElementById("lightboxNext");
-  const lightboxStage = document.getElementById("lightboxStage");
+  // Scrollable outfit modal
+  const modal = document.getElementById("outfitModal");
+  const modalCount = document.getElementById("modalCount");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalSubtitle = document.getElementById("modalSubtitle");
+  const modalScroll = document.getElementById("modalScroll");
+  const modalGallery = document.getElementById("modalGallery");
+  const modalClose = document.getElementById("modalClose");
+  const modalPrevOutfit = document.getElementById("modalPrevOutfit");
+  const modalNextOutfit = document.getElementById("modalNextOutfit");
+  const modalNextOutfitBottom = document.getElementById("modalNextOutfitBottom");
+  const modalBackToTop = document.getElementById("modalBackToTop");
 
-  function updateLightbox() {
-    const total = state.filtered.length;
-    if (!total || state.activeIndex < 0) return;
+  function renderModalContent() {
+    const outfit = config.outfits[state.activeOutfitIndex];
+    if (!outfit) return;
+    const photos = outfit.photos || [];
 
-    const item = state.filtered[state.activeIndex];
-    lightboxImage.src = item.src;
-    lightboxImage.alt = item.alt || item.caption || "";
-    lightboxCaption.textContent = item.caption || item.category || "";
-    lightboxCounter.textContent = `${state.activeIndex + 1} / ${total}`;
+    modalCount.textContent = `${pad(state.activeOutfitIndex + 1)} / ${pad(config.outfits.length)}  ·  ${photos.length} ${photos.length === 1 ? "photo" : "photos"}`;
+    modalTitle.textContent = outfit.title;
+    modalSubtitle.textContent = outfit.subtitle || `${outfit.title} — Complete Series`;
 
-    const showNav = total > 1;
-    lightboxPrev.style.visibility = showNav ? "visible" : "hidden";
-    lightboxNext.style.visibility = showNav ? "visible" : "hidden";
+    modalGallery.innerHTML = "";
+    photos.forEach((photo, i) => {
+      const figure = el("figure", "modal-figure");
+      const img = document.createElement("img");
+      img.src = photo.src;
+      img.alt = photo.alt || `${outfit.title} photo ${i + 1}`;
+      img.loading = i < 2 ? "eager" : "lazy";
+      img.decoding = "async";
+      figure.appendChild(img);
+
+      const cap = el("figcaption", "modal-figcaption");
+      cap.appendChild(el("span", "modal-fig-num", `${pad(i + 1)} / ${pad(photos.length)}`));
+      cap.appendChild(el("span", "modal-fig-label", photo.caption || ""));
+      figure.appendChild(cap);
+
+      modalGallery.appendChild(figure);
+    });
+
+    modalScroll.scrollTop = 0;
   }
 
-  function openLightbox(index) {
-    if (!state.filtered.length) return;
+  function openOutfit(index) {
+    if (!config.outfits[index]) return;
     state.lastFocused = document.activeElement;
-    state.activeIndex = index;
-    updateLightbox();
-    lightbox.classList.add("is-open");
-    lightbox.setAttribute("aria-hidden", "false");
-    document.body.classList.add("lightbox-open");
-    lightboxClose.focus();
+    state.activeOutfitIndex = index;
+    renderModalContent();
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    modalScroll.focus();
   }
 
-  function closeLightbox() {
-    lightbox.classList.remove("is-open");
-    lightbox.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("lightbox-open");
-    state.activeIndex = -1;
+  function closeModal() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    state.activeOutfitIndex = -1;
     if (state.lastFocused && typeof state.lastFocused.focus === "function") {
       state.lastFocused.focus();
     }
   }
 
-  function stepLightbox(delta) {
-    const total = state.filtered.length;
+  function stepOutfit(delta) {
+    const total = config.outfits.length;
     if (total <= 1) return;
-    state.activeIndex = (state.activeIndex + delta + total) % total;
-    updateLightbox();
+    state.activeOutfitIndex = (state.activeOutfitIndex + delta + total) % total;
+    renderModalContent();
   }
 
   function bindEvents() {
-    lightboxClose.addEventListener("click", closeLightbox);
-    lightboxPrev.addEventListener("click", () => stepLightbox(-1));
-    lightboxNext.addEventListener("click", () => stepLightbox(1));
-
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox || event.target === lightboxStage) {
-        closeLightbox();
-      }
+    modalClose.addEventListener("click", closeModal);
+    modalPrevOutfit.addEventListener("click", () => stepOutfit(-1));
+    modalNextOutfit.addEventListener("click", () => stepOutfit(1));
+    modalNextOutfitBottom.addEventListener("click", () => stepOutfit(1));
+    modalBackToTop.addEventListener("click", () => {
+      modalScroll.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     document.addEventListener("keydown", (event) => {
-      if (!lightbox.classList.contains("is-open")) return;
-      if (event.key === "Escape") closeLightbox();
-      if (event.key === "ArrowLeft") stepLightbox(-1);
-      if (event.key === "ArrowRight") stepLightbox(1);
+      if (!modal.classList.contains("is-open")) return;
+      if (event.key === "Escape") closeModal();
     });
 
-    // Touch swipe support
-    lightboxStage.addEventListener(
-      "touchstart",
-      (event) => {
-        if (!event.changedTouches.length) return;
-        state.touchStartX = event.changedTouches[0].clientX;
-        state.touchStartY = event.changedTouches[0].clientY;
-      },
-      { passive: true }
-    );
-
-    lightboxStage.addEventListener(
-      "touchend",
-      (event) => {
-        if (!event.changedTouches.length) return;
-        const dx = event.changedTouches[0].clientX - state.touchStartX;
-        const dy = event.changedTouches[0].clientY - state.touchStartY;
-        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
-          stepLightbox(dx < 0 ? 1 : -1);
-        }
-      },
-      { passive: true }
-    );
-
-    // Responsive masonry column update
     let resizeTimer;
     window.addEventListener("resize", () => {
       window.clearTimeout(resizeTimer);
@@ -350,7 +316,7 @@
       }, 120);
     });
 
-    // Highlight active section in nav
+    // Active section underline in nav
     const navLinks = Array.from(document.querySelectorAll(".site-nav a"));
     const sections = navLinks
       .map((link) => document.querySelector(link.getAttribute("href")))
@@ -374,7 +340,6 @@
   }
 
   renderChrome();
-  renderFilters();
   renderMasonry();
   bindEvents();
 })();
