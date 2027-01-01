@@ -4,7 +4,7 @@
 
 window.SITE_CONFIG = {
   name: "Anjali Karagatla",
-  eyebrow: "Editorial & Fitness Portfolio",
+  eyebrow: "Modeling Portfolio",
   tagline: "Modeling Portfolio",
 
   summary: [
@@ -21,8 +21,8 @@ window.SITE_CONFIG = {
   about: {
     index: "02",
     heading: "About",
-    statement: "Fresher with no prior modeling experience, based in Hyderabad and Vijayawada, seeking meaningful modeling opportunities.",
-    bio: "I am a fitness and lifestyle creator open to fitness modeling, editorial concepts, and commercial collaborations."
+    statement: "Fresher with no prior modeling experience, based in Hyderabad and Vijayawada, open to all kinds of modeling opportunities.",
+    bio: "Also a fitness and lifestyle creator with a confident presence on the ramp walk. Open to runway, commercial, print, editorial, traditional, lifestyle, and fitness projects."
   },
 
   details: {
@@ -42,7 +42,7 @@ window.SITE_CONFIG = {
   contact: {
     index: "03",
     heading: "Contact",
-    note: "Available for direct bookings, fitness modeling, and collaborations.",
+    note: "Open to direct bookings and collaborations across all modeling categories, including runway and ramp walk.",
     email: "anjalikaragatla12@gmail.com",
     instagram: {
       label: "@anjaliii_karagatla",
@@ -106,6 +106,19 @@ window.SITE_CONFIG = {
         { src: "assets/images/look-03-06.jpg", alt: "Anjali Karagatla — Evening close-up portrait", caption: "Frame 06" },
         { src: "assets/images/look-03-07.jpg", alt: "Anjali Karagatla — Casual evening portrait", caption: "Frame 07" },
         { src: "assets/images/look-03-08.jpg", alt: "Anjali Karagatla — Casual candid frame", caption: "Frame 08" }
+      ]
+    },
+    {
+      id: "look-04",
+      title: "Midnight Gown",
+      subtitle: "Draped Evening Silhouette",
+      aspect: "tall",
+      photos: [
+        { src: "assets/images/look-04-01.jpg", alt: "Anjali Karagatla — Midnight blue gown cover", caption: "Cover Frame" },
+        { src: "assets/images/look-04-02.jpg", alt: "Anjali Karagatla — Midnight blue gown over-shoulder profile", caption: "Back Profile" },
+        { src: "assets/images/look-04-03.jpg", alt: "Anjali Karagatla — Midnight blue gown portrait", caption: "Frame 03" },
+        { src: "assets/images/look-04-04.jpg", alt: "Anjali Karagatla — Midnight blue gown soft pose", caption: "Frame 04" },
+        { src: "assets/images/look-04-05.jpg", alt: "Anjali Karagatla — Midnight blue gown full length", caption: "Frame 05" }
       ]
     }
   ],

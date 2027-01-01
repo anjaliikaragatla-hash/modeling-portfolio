@@ -200,13 +200,13 @@ button:focus-visible {
   margin-right: auto;
 }
 
-/* Balanced responsive outfit masonry (adapts cleanly to 3 or 4 columns) */
+/* Balanced responsive outfit masonry (fits 4 looks cleanly across desktop) */
 .masonry-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 2.75rem 2.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2.5rem 2.25rem;
   align-items: start;
-  max-width: 1180px;
+  max-width: 1280px;
   margin: 0 auto;
 }
 
