@@ -11,11 +11,13 @@
   };
 
   function getColumnCount() {
+    const count = (config.outfits || []).length;
     const width = window.innerWidth;
-    if (width <= 480) return 1;
-    if (width <= 768) return 2;
-    if (width <= 1024) return 3;
-    return 4;
+    let maxCols = 4;
+    if (width <= 480) maxCols = 1;
+    else if (width <= 768) maxCols = 2;
+    else if (width <= 1024) maxCols = 3;
+    return Math.max(1, Math.min(maxCols, count || 1));
   }
 
   function el(tag, className, text) {

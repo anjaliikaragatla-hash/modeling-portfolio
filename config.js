@@ -61,92 +61,51 @@ window.SITE_CONFIG = {
   outfits: [
     {
       id: "look-01",
-      title: "Look 01",
-      subtitle: "[Outfit Title]",
+      title: "Evening Gown",
+      subtitle: "Embellished Corset Silhouette",
       aspect: "tall",
       photos: [
-        { src: "assets/images/look-01-01.svg", alt: "Look 01 photo 1", caption: "Cover Frame" },
-        { src: "assets/images/look-01-02.svg", alt: "Look 01 photo 2", caption: "Frame 02" },
-        { src: "assets/images/look-01-03.svg", alt: "Look 01 photo 3", caption: "Frame 03" },
-        { src: "assets/images/look-01-04.svg", alt: "Look 01 photo 4", caption: "Frame 04" }
+        { src: "assets/images/look-01-01.jpg", alt: "Anjali Karagatla — Evening gown cover", caption: "Cover Frame" },
+        { src: "assets/images/look-01-02.jpg", alt: "Anjali Karagatla — Evening gown golden hour", caption: "Frame 02" },
+        { src: "assets/images/look-01-03.jpg", alt: "Anjali Karagatla — Evening gown back profile", caption: "Frame 03" },
+        { src: "assets/images/look-01-04.jpg", alt: "Anjali Karagatla — Evening gown standing", caption: "Frame 04" },
+        { src: "assets/images/look-01-05.jpg", alt: "Anjali Karagatla — Evening gown sunglasses portrait", caption: "Frame 05" },
+        { src: "assets/images/look-01-06.jpg", alt: "Anjali Karagatla — Evening gown three-quarter", caption: "Frame 06" },
+        { src: "assets/images/look-01-07.jpg", alt: "Anjali Karagatla — Evening gown soft pose", caption: "Frame 07" },
+        { src: "assets/images/look-01-08.jpg", alt: "Anjali Karagatla — Evening gown side profile", caption: "Frame 08" }
       ]
     },
     {
       id: "look-02",
-      title: "Look 02",
-      subtitle: "[Outfit Title]",
-      aspect: "portrait",
+      title: "Traditional",
+      subtitle: "Sarees & Half-Sarees",
+      aspect: "tall",
       photos: [
-        { src: "assets/images/look-02-01.svg", alt: "Look 02 photo 1", caption: "Cover Frame" },
-        { src: "assets/images/look-02-02.svg", alt: "Look 02 photo 2", caption: "Frame 02" },
-        { src: "assets/images/look-02-03.svg", alt: "Look 02 photo 3", caption: "Frame 03" }
+        { src: "assets/images/look-02-01.jpg", alt: "Anjali Karagatla — Traditional look cover", caption: "Cover Frame" },
+        { src: "assets/images/look-02-02.jpg", alt: "Anjali Karagatla — Red silk saree portrait", caption: "Frame 02" },
+        { src: "assets/images/look-02-03.jpg", alt: "Anjali Karagatla — Red silk saree candid", caption: "Frame 03" },
+        { src: "assets/images/look-02-04.jpg", alt: "Anjali Karagatla — Red silk saree full length", caption: "Frame 04" },
+        { src: "assets/images/look-02-05.jpg", alt: "Anjali Karagatla — Red silk saree standing", caption: "Frame 05" },
+        { src: "assets/images/look-02-06.jpg", alt: "Anjali Karagatla — Lavender half-saree seated", caption: "Frame 06" },
+        { src: "assets/images/look-02-07.jpg", alt: "Anjali Karagatla — Magenta & green half-saree", caption: "Frame 07" },
+        { src: "assets/images/look-02-08.jpg", alt: "Anjali Karagatla — Magenta & green half-saree portrait", caption: "Frame 08" },
+        { src: "assets/images/look-02-09.jpg", alt: "Anjali Karagatla — Magenta & green half-saree detail", caption: "Frame 09" }
       ]
     },
     {
       id: "look-03",
-      title: "Look 03",
-      subtitle: "[Outfit Title]",
-      aspect: "editorial",
-      photos: [
-        { src: "assets/images/look-03-01.svg", alt: "Look 03 photo 1", caption: "Cover Frame" },
-        { src: "assets/images/look-03-02.svg", alt: "Look 03 photo 2", caption: "Frame 02" },
-        { src: "assets/images/look-03-03.svg", alt: "Look 03 photo 3", caption: "Frame 03" }
-      ]
-    },
-    {
-      id: "look-04",
-      title: "Look 04",
-      subtitle: "[Outfit Title]",
-      aspect: "landscape",
-      photos: [
-        { src: "assets/images/look-04-01.svg", alt: "Look 04 photo 1", caption: "Cover Frame" },
-        { src: "assets/images/look-04-02.svg", alt: "Look 04 photo 2", caption: "Frame 02" },
-        { src: "assets/images/look-04-03.svg", alt: "Look 04 photo 3", caption: "Frame 03" }
-      ]
-    },
-    {
-      id: "look-05",
-      title: "Look 05",
-      subtitle: "[Outfit Title]",
-      aspect: "square",
-      photos: [
-        { src: "assets/images/look-05-01.svg", alt: "Look 05 photo 1", caption: "Cover Frame" },
-        { src: "assets/images/look-05-02.svg", alt: "Look 05 photo 2", caption: "Frame 02" },
-        { src: "assets/images/look-05-03.svg", alt: "Look 05 photo 3", caption: "Frame 03" }
-      ]
-    },
-    {
-      id: "look-06",
-      title: "Look 06",
-      subtitle: "[Outfit Title]",
+      title: "Casual & Side Profile",
+      subtitle: "Natural Light & Monochrome",
       aspect: "tall",
       photos: [
-        { src: "assets/images/look-06-01.svg", alt: "Look 06 photo 1", caption: "Cover Frame" },
-        { src: "assets/images/look-06-02.svg", alt: "Look 06 photo 2", caption: "Frame 02" },
-        { src: "assets/images/look-06-03.svg", alt: "Look 06 photo 3", caption: "Frame 03" },
-        { src: "assets/images/look-06-04.svg", alt: "Look 06 photo 4", caption: "Frame 04" }
-      ]
-    },
-    {
-      id: "look-07",
-      title: "Look 07",
-      subtitle: "[Outfit Title]",
-      aspect: "portrait",
-      photos: [
-        { src: "assets/images/look-07-01.svg", alt: "Look 07 photo 1", caption: "Cover Frame" },
-        { src: "assets/images/look-07-02.svg", alt: "Look 07 photo 2", caption: "Frame 02" },
-        { src: "assets/images/look-07-03.svg", alt: "Look 07 photo 3", caption: "Frame 03" }
-      ]
-    },
-    {
-      id: "look-08",
-      title: "Look 08",
-      subtitle: "[Outfit Title]",
-      aspect: "editorial",
-      photos: [
-        { src: "assets/images/look-08-01.svg", alt: "Look 08 photo 1", caption: "Cover Frame" },
-        { src: "assets/images/look-08-02.svg", alt: "Look 08 photo 2", caption: "Frame 02" },
-        { src: "assets/images/look-08-03.svg", alt: "Look 08 photo 3", caption: "Frame 03" }
+        { src: "assets/images/look-03-01.jpg", alt: "Anjali Karagatla — Monochrome portrait cover", caption: "Cover Frame" },
+        { src: "assets/images/look-03-02.jpg", alt: "Anjali Karagatla — Side profile charcoal wall", caption: "Side Profile" },
+        { src: "assets/images/look-03-03.jpg", alt: "Anjali Karagatla — Seated lawn editorial", caption: "Frame 03" },
+        { src: "assets/images/look-03-04.jpg", alt: "Anjali Karagatla — Outdoor foliage portrait", caption: "Frame 04" },
+        { src: "assets/images/look-03-05.jpg", alt: "Anjali Karagatla — Monochrome film close-up", caption: "Frame 05" },
+        { src: "assets/images/look-03-06.jpg", alt: "Anjali Karagatla — Evening close-up portrait", caption: "Frame 06" },
+        { src: "assets/images/look-03-07.jpg", alt: "Anjali Karagatla — Casual evening portrait", caption: "Frame 07" },
+        { src: "assets/images/look-03-08.jpg", alt: "Anjali Karagatla — Casual candid frame", caption: "Frame 08" }
       ]
     }
   ],
